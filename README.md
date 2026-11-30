@@ -58,9 +58,9 @@ Note: visitors can still type a name or personal story into a question, so treat
 data as sensitive. If this is part of IRB-approved research, check that this notice
 matches your protocol.
 
-### Setup (about 10 minutes, after the site is deployed)
+### Setup (after the site is deployed)
 1. In Cloudflare: Storage & Databases > D1 > Create database, name it `shepherd-log`.
-2. Open the database > Console, paste in everything from `schema.sql`, and run it.
+2. (Tables are created automatically on first use; `schema.sql` is for reference.)
 3. Your Pages project > Settings > Bindings > Add > D1 database.
    Variable name: `DB`, database: `shepherd-log`. Save, then redeploy.
 

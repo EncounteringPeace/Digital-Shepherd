@@ -11,6 +11,7 @@
 //     DB                 (optional D1 database for anonymous research logging)
 
 import { SYSTEM_PROMPT } from "../../lib/prompt.js";
+import { ensureSchema } from "../../lib/schema.js";
 
 const MAX_TURNS = 20;        // how much conversation history is sent each time
 const MAX_CHARS = 4000;      // longest single message accepted
@@ -35,6 +36,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function saveLog(db, row) {
   if (!db) return;
   try {
+    await ensureSchema(db);
     await db
       .prepare(
         `INSERT INTO messages (id, session_id, turn, created_at, user_message, assistant_reply, model, response_ms, status)

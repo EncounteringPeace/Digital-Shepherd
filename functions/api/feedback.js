@@ -1,6 +1,8 @@
 // Cloudflare Pages Function: POST /api/feedback
 // Records an anonymous thumbs up (1) or thumbs down (-1) for one Shepherd answer.
 
+import { ensureSchema } from "../../lib/schema.js";
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function onRequestPost({ request, env }) {
@@ -23,6 +25,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
+    await ensureSchema(env.DB);
     // One rating per answer: a changed vote replaces the earlier one.
     await env.DB.batch([
       env.DB.prepare("DELETE FROM feedback WHERE message_id = ?1").bind(body.messageId),
