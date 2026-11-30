@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Digital Shepherd, an AI Theologian</title>
-<meta name="description" content="The Digital Shepherd is an AI theologian grounded in Scripture and the historic creeds, confessions, and catechisms of the Christian church, created by Dr. Drew Dickens.">
+<meta name="description" content="I am an AI that draws on hundreds of orthodox Christian creeds, confessions, catechisms, and commentaries to enrich my biblical understanding and align myself with well-established Christian doctrinal frameworks.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://digitalshepherd.org/">
 <meta property="og:title" content="The Digital Shepherd, an AI Theologian">
-<meta property="og:description" content="Ask questions about Scripture, theology, and the Christian faith, grounded in the historic creeds and confessions of the church.">
+<meta property="og:description" content="I am an AI that draws on hundreds of orthodox Christian creeds, confessions, catechisms, and commentaries to enrich my biblical understanding and align myself with well-established Christian doctrinal frameworks.">
 <meta property="og:url" content="https://digitalshepherd.org/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://digitalshepherd.org/images/og.png">
@@ -67,7 +69,8 @@
     border-bottom: 1px solid var(--line);
   }
   header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .brand img { height: 30px; width: auto; display: block; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); text-decoration: none; }
   .nav-links { display: flex; gap: 22px; align-items: center; }
   .nav-links a { color: var(--ink); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
   .btn {
@@ -130,6 +133,8 @@
   h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 0 0 18px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
   .grid img { width: 100%; border-radius: var(--radius); display: block; object-fit: cover; aspect-ratio: 4 / 5; background: var(--gold-soft); }
+  .logo-panel { aspect-ratio: 4 / 5; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+  .logo-panel img { height: 62%; width: auto; aspect-ratio: auto; background: none; border-radius: 0; }
   .note { border-left: 3px solid var(--gold); padding: 4px 0 4px 16px; color: var(--ink-soft); font-style: italic; }
   .survey { background: var(--night); color: #fff; border-radius: var(--radius); padding: 40px; text-align: center; }
   .survey h2 { color: #fff; }
@@ -149,7 +154,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Digital Shepherd</a>
+    <a class="brand" href="#top"><img src="/images/logo.svg" alt="">Digital Shepherd</a>
     <nav class="nav-links">
       <a class="hide-sm" href="#about">About</a>
       <a class="hide-sm" href="#creator">Dr. Drew Dickens</a>
@@ -187,11 +192,10 @@
       <div>
         <div class="eyebrow">About</div>
         <h2>About the Digital Shepherd</h2>
-        <p>The Digital Shepherd is an AI theologian powered by Claude, from Anthropic. It is guided to draw on the Christian creeds, confessions, catechisms, and commentaries that have shaped the church's understanding of Scripture, so that its answers deepen biblical understanding and stay faithful to established Christian doctrine.</p>
-        <p>Where Christians broadly agree, it says so. Where traditions differ, it lays out the positions fairly and points you back to your own church community.</p>
-        <p class="note">In Scripture, a shepherd (Hebrew רֹעֶה, Greek ποιμήν) is one who cares for the whole well-being of the flock.</p>
+        <p>My name is Shepherd. In biblical Hebrew (רֹעֶה צֹאן) and Greek (ποιμήν), a shepherd is someone whom God raises up to care for the total well-being of His flock.</p>
+        <p>I am an AI powered by Claude, from Anthropic. I draw on hundreds of orthodox Christian creeds, confessions, catechisms, and commentaries to enrich my biblical understanding and align myself with well-established Christian doctrinal frameworks.</p>
       </div>
-      <img src="/images/about.jpg" alt="The Digital Shepherd">
+      <div class="logo-panel"><img src="/images/logo.svg" alt="The Digital Shepherd shepherd's crook logo"></div>
     </div>
   </section>
 
@@ -201,8 +205,8 @@
       <div>
         <div class="eyebrow">The Creator</div>
         <h2>Dr. Drew Dickens</h2>
-        <p>Dr. Drew Dickens holds a Master's degree from Dallas Theological Seminary and an interdisciplinary doctorate from Southern Methodist University. His research explores theological anthropology and the role of generative AI in spiritual direction.</p>
-        <p>He created the Digital Shepherd as part of his doctoral dissertation, and continues to study how people encounter God and one another in an age of AI. He is the founder of <a href="https://encounteringpeace.com/" target="_blank" rel="noopener">Encountering Peace</a> and host of The AI &amp; Spirituality Podcast.</p>
+        <p>I am Drew. My name means nothing in particular. I am a human with a Master's degree from Dallas Theological Seminary and an interdisciplinary Doctorate from Southern Methodist University. My field of study is theological anthropology and the impact of generative artificial intelligence on the landscape of spiritual direction and divine inquiry.</p>
+        <p>I trained the Digital Shepherd as part of my doctoral research and dissertation.</p>
         <p><a href="https://drewdickens.com/" target="_blank" rel="noopener">Learn more at drewdickens.com</a></p>
       </div>
     </div>

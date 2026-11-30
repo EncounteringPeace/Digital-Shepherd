@@ -6,7 +6,8 @@ small server function that calls Claude directly with your Anthropic API key.
 
 ```
 public/index.html        the whole website (text, design, chat window)
-public/images/           put about.jpg, drew.jpg and og.png here
+public/images/           logo.svg, drew.jpg (your photo), og.png (social share image)
+public/favicon.svg       browser-tab icon (the shepherd's crook)
 functions/api/chat.js    the server piece that talks to Claude (keeps your key secret)
 lib/prompt.js            the Digital Shepherd's instructions: edit this to change how it answers
 ```
@@ -23,9 +24,7 @@ lib/prompt.js            the Digital Shepherd's instructions: edit this to chang
 1. **Get an API key.** Sign in at console.anthropic.com, add a payment method, set a
    monthly spend limit under Billing, then create an API key under API Keys.
 
-2. **Add the images.** Save the photos from the current site (right-click, Save Image)
-   into `public/images/` as `about.jpg` and `drew.jpg`. Add a 1200x630 `og.png` for
-   social sharing previews if you like.
+2. **Images are already included** (logo, your photo, favicon, social share image).
 
 3. **Create the Cloudflare Pages project.** Make a free account at dash.cloudflare.com.
    Don't use the drag-and-drop upload: it skips the `functions` folder, so the chat
