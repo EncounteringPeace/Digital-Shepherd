@@ -125,6 +125,11 @@
   .rate { display: flex; gap: 6px; margin-top: -6px; align-self: flex-start; }
   .rate button { font: inherit; font-size: 0.8rem; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; cursor: pointer; color: var(--ink-soft); }
   .rate button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+  .survey-nudge { max-width: 760px; margin: 14px auto 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; padding: 12px 16px; font-size: 0.92rem; color: var(--ink); text-align: left; }
+  .survey-nudge[hidden] { display: none; }
+  .survey-nudge .btn { padding: 7px 14px; font-size: 0.86rem; }
+  .survey-nudge .dismiss { font: inherit; font-size: 0.82rem; background: none; border: 0; color: var(--ink-soft); cursor: pointer; text-decoration: underline; }
+  .msg a { color: inherit; text-decoration: underline; word-break: break-word; }
   .disclaimer { max-width: 760px; margin: 12px auto 0; font-size: 0.8rem; color: var(--ink-soft); text-align: center; }
 
   /* Sections */
@@ -182,6 +187,11 @@
           <textarea id="input" rows="1" placeholder="Ask the Digital Shepherd a question..." aria-label="Your question" maxlength="4000"></textarea>
           <button class="btn" id="send" type="submit">Ask</button>
         </form>
+      </div>
+      <div class="survey-nudge" id="survey-nudge" role="region" aria-label="Research survey" hidden>
+        <span>Has this conversation been meaningful? Help shape Dr. Drew Dickens's research on faith and AI.</span>
+        <a class="btn" id="survey-nudge-link" href="https://www.surveymonkey.com/r/M8GM3VR" target="_blank" rel="noopener">Take the Survey</a>
+        <button type="button" class="dismiss" id="survey-nudge-dismiss">No thanks</button>
       </div>
       <p class="disclaimer">The Digital Shepherd is an AI and can make mistakes. It is not a substitute for your pastor, church, or a counselor. If you are in crisis, call or text 988.<br>Conversations are saved anonymously for research on AI and spiritual guidance. Please don't share your full name, contact details, or other identifying information.</p>
     </div>
@@ -243,6 +253,30 @@
   const sessionId = (crypto.randomUUID ? crypto.randomUUID() : null);
   let turn = 0;
 
+  // Survey invitation: shown once per visit after a real conversation or a pause.
+  const SURVEY_URL = "surveymonkey.com/r/M8GM3VR";
+  const NUDGE_AFTER_REPLIES = 4;          // show after this many Shepherd replies
+  const NUDGE_AFTER_IDLE_MS = 2 * 60000;  // or after two quiet minutes following a reply
+  const nudge = document.getElementById("survey-nudge");
+  let replies = 0, nudgeDone = false, idleTimer = null;
+  function showNudge() {
+    if (nudgeDone) return;
+    nudgeDone = true; clearTimeout(idleTimer);
+    nudge.hidden = false;
+  }
+  function closeNudge() { nudgeDone = true; clearTimeout(idleTimer); nudge.hidden = true; }
+  function afterReply(text) {
+    replies++;
+    // Never invite during a crisis conversation; skip if the Shepherd already shared the survey.
+    if (/\b988\b/.test(text) || text.includes(SURVEY_URL)) { closeNudge(); return; }
+    if (nudgeDone) return;
+    if (replies >= NUDGE_AFTER_REPLIES) { showNudge(); return; }
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(showNudge, NUDGE_AFTER_IDLE_MS);
+  }
+  document.getElementById("survey-nudge-dismiss").addEventListener("click", closeNudge);
+  document.getElementById("survey-nudge-link").addEventListener("click", () => { nudgeDone = true; setTimeout(() => { nudge.hidden = true; }, 300); });
+
   const GREETING = "Greetings! My name is Shepherd. What is your name? How are you doing right now?";
 
   function escapeHtml(s) {
@@ -254,6 +288,7 @@
     const lines = escapeHtml(md).split("\n");
     let html = "", list = null, para = [];
     const inline = t => t
+      .replace(/https:\/\/[^\s<]+[^\s<.,;:!?)'"&]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<em>$2</em>");
     const flushPara = () => { if (para.length) { html += "<p>" + inline(para.join(" ")) + "</p>"; para = []; } };
@@ -310,6 +345,7 @@
     question = question.trim();
     if (!question) return;
     starters.style.display = "none";
+    clearTimeout(idleTimer);
     addMsg("user", question);
     history.push({ role: "user", content: question });
     input.value = ""; autosize();
@@ -359,6 +395,7 @@
       if (!reply) throw new Error("No reply came back. Please try again.");
       history.push({ role: "assistant", content: reply });
       if (messageId) addRating(messageId);
+      afterReply(reply);
     } catch (err) {
       bubble.className = "msg error";
       bubble.textContent = err.message;
@@ -370,7 +407,7 @@
 
   addMsg("bot", GREETING);
   form.addEventListener("submit", e => { e.preventDefault(); ask(input.value); });
-  input.addEventListener("input", autosize);
+  input.addEventListener("input", () => { autosize(); clearTimeout(idleTimer); });
   input.addEventListener("keydown", e => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
   });
